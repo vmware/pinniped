@@ -641,12 +641,12 @@ jobs:
                 # CVE-0000-00000 until=2022-01-01
 
                 # CVE-2026-116586 CWE-674: Uncontrolled Recursion in go-jose v3.
-                # Temporarily ignoring this to allow other PRs to continue to merge while we decide how to handle this.
-                CVE-2026-116586 until=2026-11-25
+                # Mitigated by https://github.com/vmware/pinniped/pull/3394 which makes the impacted code unreachable.
+                CVE-2026-116586
 
                 # CVE-2026-116585 CWE-129: Improper Validation of Array Index in go-jose v3.
-                # Temporarily ignoring this to allow other PRs to continue to merge while we decide how to handle this.
-                CVE-2026-116585 until=2026-11-25
+                # Not impacted because the code is unreachable.
+                CVE-2026-116585
 
                 EOF
 
