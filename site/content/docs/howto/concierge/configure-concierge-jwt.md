@@ -44,9 +44,10 @@ spec:
    audience: my-client-id
    claims:
      username: email
-     # Note that you may also want to configure a groups claim here,
-     # if your OIDC provider supports putting one into ID tokens.
-     # See the "Including group membership" section below for more details.
+     # When not specified, group memberships are read from the "groups"
+     # claim of the ID token, if present. See the "Including group membership"
+     # and "Restricting usernames and groups" sections below for more details.
+     groups: groups
 ```
 
 If you've saved this into a file `my-jwt-authenticator.yaml`, then install it into your cluster using:
@@ -160,7 +161,9 @@ to see if it is possible for the provider to add group membership information to
 
 ### Update the JWTAuthenticator
 
-Update the JWTAuthenticator to describe the name of the ID token claim where groups names will reside:
+By default, the JWTAuthenticator reads group memberships from an ID token claim called `groups`.
+If your OIDC provider puts group names into a claim with a different name, then update the JWTAuthenticator
+to specify the name of that claim:
 
 ```yaml
 apiVersion: authentication.concierge.pinniped.dev/v1alpha1
@@ -172,11 +175,10 @@ spec:
    audience: my-client-id
    claims:
      username: email
-     # Tell the JWTAuthenticator the name of the ID token claim
-     # where groups names will reside. For example, the name of
-     # the ID token claim is "groups", then set it as the value
-     # here. The name of this key is always "groups".
-     groups: groups
+     # The name of the ID token claim where group names will reside.
+     # The claim's value may be a list of strings or a single string.
+     # When omitted, the claim "groups" will be used by default.
+     groups: my-groups-claim
 ```
 
 If you've saved this into a file `my-jwt-authenticator.yaml`, then update it into your cluster using:
@@ -222,6 +224,66 @@ pinniped whoami --kubeconfig my-kubeconfig.yaml
 If your groups configuration worked, then you should see your list of group names from your OIDC provider
 included in the output. These group names may now be used with Kubernetes RBAC to provide authorization to
 resources on the cluster.
+
+## Restricting usernames and groups
+
+The Concierge trusts the configured issuer to assert usernames and group memberships. By default, the values of the
+username and groups claims are used exactly as they appear in the token, with no prefix added and no filtering.
+
+Kubernetes reserves usernames and group names which start with `system:`. In particular, any member of the
+`system:masters` group is a cluster administrator, and Kubernetes skips authorization checks for that group entirely.
+If users can influence the values of the username or groups claims in tokens from your issuer (for example,
+by creating or joining groups in a self-service manner), then they may be able to give themselves privileged
+Kubernetes identities.
+
+To reject any login whose username or group names use the reserved `system:` prefix, add `userValidationRules`:
+
+```yaml
+apiVersion: authentication.concierge.pinniped.dev/v1alpha1
+kind: JWTAuthenticator
+metadata:
+   name: my-jwt-authenticator
+spec:
+   issuer: https://my-issuer.example.com/any/path
+   audience: my-client-id
+   claims:
+     username: email
+   userValidationRules:
+   - expression: "!user.username.startsWith('system:')"
+     message: "username must not use the reserved system: prefix"
+   - expression: "user.groups.all(g, !g.startsWith('system:'))"
+     message: "groups must not use the reserved system: prefix"
+```
+
+Alternatively, use `usernameExpression` and `groupsExpression` to add a prefix to every username and group name,
+so that they can never collide with names reserved by Kubernetes or with names from other sources of identity
+on your cluster:
+
+```yaml
+apiVersion: authentication.concierge.pinniped.dev/v1alpha1
+kind: JWTAuthenticator
+metadata:
+   name: my-jwt-authenticator
+spec:
+   issuer: https://my-issuer.example.com/any/path
+   audience: my-client-id
+   claims:
+     usernameExpression: "'oidc:' + claims.email"
+     groupsExpression: "dyn(claims.?groups.orValue([])).map(g, 'oidc:' + g)"
+   claimValidationRules:
+   # An expression which uses claims.email should be accompanied by a check of claims.email_verified.
+   - expression: "claims.?email_verified.orValue(true) == true"
+     message: "email must be verified"
+```
+
+Note that, unlike the `username` and `groups` settings, these expressions must handle the shape of the claims
+themselves. For example, the `groupsExpression` above handles a missing `groups` claim, but it will cause the login
+to fail if the `groups` claim is a single string instead of a list of strings.
+
+When using these prefixes, remember to use the prefixed names in your RBAC bindings, e.g. `oidc:my-username@example.com`.
+
+If you do not want any group memberships to be read from the tokens, then set `groupsExpression: "[]"`.
+Leaving `groups` empty does not disable group memberships, because it defaults to reading the `groups` claim.
 
 ## Other notes
 

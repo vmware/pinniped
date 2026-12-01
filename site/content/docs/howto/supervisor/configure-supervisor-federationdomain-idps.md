@@ -127,6 +127,11 @@ You can easily add configuration to the FederationDomain to handle username and 
    usernames `ldap:ryan` and `gitlab:ryan` will be considered two different users by Kubernetes.
 2. Similarly, when it is not desirable for group names to conflict, then a simple solution is to use identity transformations
    to change all group names to have a prefix which is unique to each IDP within that FederationDomain.
+3. Usernames and group names which start with `system:` are reserved by Kubernetes. For example, members of the
+   `system:masters` group are cluster administrators. This applies even when only one IDP is configured.
+   Unless you fully control which names your identity providers can supply, use a `groups/v1` transformation
+   such as `groups.filter(g, !g.startsWith("system:"))` to drop those group names, or use a `policy/v1` expression
+   to reject the authentication.
 
 Refer to the next section to learn about how to configure identity transformations to add prefixes to usernames
 and group names.

@@ -72,6 +72,15 @@ kubectl apply -f my-supervisor-authenticator.yaml
 Do this on each cluster in which you would like to allow users from that FederationDomain to log in.
 Don't forget to give each cluster a unique `audience` value for security reasons.
 
+The JWTAuthenticator trusts the usernames and group names in the ID tokens issued by the Supervisor.
+The Supervisor passes along the usernames and group names supplied by the external identity providers, unless
+the FederationDomain is configured to transform them. Kubernetes reserves usernames and group names which start
+with `system:`, and members of the `system:masters` group are cluster administrators. If your external identity
+providers could supply such names, then use the FederationDomain's
+[identity transformations and policies]({{< ref "configure-supervisor-federationdomain-idps" >}}#identity-transformations-and-policies)
+to filter or reject them. You may also add `userValidationRules` to the JWTAuthenticator as an extra layer of defense,
+as described in [Restricting usernames and groups]({{< ref "configure-concierge-jwt" >}}#restricting-usernames-and-groups).
+
 ## Next steps
 
 Next, [log in to your cluster]({{< ref "login" >}})!
