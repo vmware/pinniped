@@ -3,7 +3,7 @@
 
 FROM mikefarah/yq:4.54.3 AS yq
 
-FROM debian:13.7-slim
+FROM debian:13.8-slim
 
 # Note: libdigest-sha-perl is to get shasum, which is used when installing Carvel tools below.
 RUN apt-get update && apt-get install -y ca-certificates jq curl libdigest-sha-perl && rm -rf /var/lib/apt/lists/*
