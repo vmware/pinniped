@@ -1,4 +1,4 @@
-// Copyright 2020-2025 the Pinniped contributors. All Rights Reserved.
+// Copyright 2020-2026 the Pinniped contributors. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 package v1alpha1
@@ -138,6 +138,10 @@ type JWTTokenClaims struct {
 	// username is the name of the claim which should be read to extract the
 	// username from the JWT token. When not specified, it will default to "username",
 	// unless usernameExpression is specified.
+	// The value of the claim is used as the username without any prefix. Usernames which
+	// start with "system:" have special meaning to Kubernetes, so if they can be included
+	// in user JWT tokens then consider using usernameExpression to add a prefix, or
+	// userValidationRules to reject them.
 	//
 	// Mutually exclusive with usernameExpression. Use either username or usernameExpression to
 	// determine the user's username from the JWT token.
@@ -175,7 +179,12 @@ type JWTTokenClaims struct {
 
 	// groups is the name of the claim which should be read to extract the user's
 	// group membership from the JWT token. When not specified, it will default to "groups",
-	// unless groupsExpression is specified.
+	// unless groupsExpression is specified. Setting this to an empty string does not disable
+	// group memberships. To disable them, set groupsExpression to "[]" instead.
+	// The values of the claim are used as group names without any prefix. Group names which
+	// start with "system:" have special meaning to Kubernetes, so if they can be included
+	// in user JWT tokens then consider using groupsExpression to add a prefix, or
+	// userValidationRules to reject them.
 	//
 	// Mutually exclusive with groupsExpression. Use either groups or groupsExpression to
 	// determine the user's group membership from the JWT token.
