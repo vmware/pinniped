@@ -6,7 +6,7 @@ require (
 	cel.dev/cel-go v0.33.4
 	github.com/MakeNowJust/heredoc/v2 v2.0.1
 	github.com/chromedp/cdproto v0.160.12
-	github.com/chromedp/chromedp v0.24.2
+	github.com/chromedp/chromedp v0.24.3
 	github.com/coreos/go-oidc/v3 v3.21.0
 	github.com/coreos/go-semver v0.3.1
 	github.com/creack/pty v1.1.24
