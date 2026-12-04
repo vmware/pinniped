@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Copyright 2020-2025 the Pinniped contributors. All Rights Reserved.
+# Copyright 2020-2026 the Pinniped contributors. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 # Run the integration tests against a remote target cluster.
@@ -223,6 +223,15 @@ fi
 # If the cli has been pre-compiled then use it.
 if [[ -f "$pinniped_test_cli" ]]; then
   export PINNIPED_TEST_CLI="$pinniped_test_cli"
+
+  # Print the GODEBUG and FIPS related settings which were compiled into the CLI binary, for debugging.
+  # DefaultGODEBUG is the GODEBUG value that the binary will use by default when the GODEBUG env var
+  # is not set at runtime. When the GODEBUG env var is set at runtime, it takes precedence.
+  echo "Using pre-compiled pinniped CLI binary: $pinniped_test_cli"
+  echo "GODEBUG and GOFIPS140 build settings compiled into the pinniped CLI binary:"
+  go version -m "$pinniped_test_cli" | grep -E 'GODEBUG|GOFIPS140' ||
+    echo "  (none found, so the CLI binary uses the default GODEBUG settings for its Go version)"
+  echo "GODEBUG env var for the integration tests: ${GODEBUG:-(not set)}"
 fi
 
 # Unset this before running the integration tests, to try to hide this GCP_JSON_KEY credential from the tests.

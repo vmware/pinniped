@@ -938,6 +938,7 @@ jobs:
               params:
                 CONTEXT: pinniped
                 BUILD_ARG_GOFIPS140: certified
+                BUILD_ARG_CLI_GODEBUG_FIPS140_ONLY: "yes"
                 DOCKERFILE: pinniped-ci/pipelines/shared-helpers/test-binaries-image/Dockerfile
       - put: ci-gofips140-test-image
         get_params: { skip_download: true }
