@@ -174,12 +174,15 @@ func runOIDCLogin(cmd *cobra.Command, deps oidcLoginCommandDeps, flags oidcLogin
 	// Initialize the session cache.
 	var sessionOptions []filesession.Option
 
-	// If the hidden --debug-session-cache option is passed, log all the errors from the session cache.
-	if flags.debugSessionCache {
-		sessionOptions = append(sessionOptions, filesession.WithErrorReporter(func(err error) {
+	// Report session cache failures instead of silently ignoring them. Keep the
+	// hidden debug flag's existing error-level logging for troubleshooting.
+	sessionOptions = append(sessionOptions, filesession.WithErrorReporter(func(err error) {
+		if flags.debugSessionCache {
 			pLogger.Error("error during session cache operation", err)
-		}))
-	}
+			return
+		}
+		pLogger.WarningErr("error during session cache operation", err)
+	}))
 	sessionCache := filesession.New(flags.sessionCachePath, sessionOptions...)
 
 	// Initialize the login handler.
