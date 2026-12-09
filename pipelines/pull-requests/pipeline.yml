@@ -593,7 +593,7 @@ jobs:
             type: registry-image
             source:
               repository: golang
-              tag: '1.27.4'
+              tag: '1.27.5'
           inputs:
             - name: pinniped-pr
           outputs:
