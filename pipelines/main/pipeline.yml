@@ -836,7 +836,9 @@ jobs:
           params:
             CONTEXT: pinniped
             UNPACK_ROOTFS: true
-            BUILD_ARG_GOFIPS140: certified
+            # Would prefer to use "certified" but that only gets updated on major versions of Go,
+            # e.g. "certified" will choose "v1.26.0" starting only in Go 1.28.
+            BUILD_ARG_GOFIPS140: v1.26.0
       - task: confirm-built-with-gofips140
         file: pinniped-ci/pipelines/shared-tasks/confirm-built-with-gofips140/task.yml
       - put: ci-gofips140-build-image
@@ -937,7 +939,9 @@ jobs:
                 - path: cache
               params:
                 CONTEXT: pinniped
-                BUILD_ARG_GOFIPS140: certified
+                # Would prefer to use "certified" but that only gets updated on major versions of Go,
+                # e.g. "certified" will choose "v1.26.0" starting only in Go 1.28.
+                BUILD_ARG_GOFIPS140: v1.26.0
                 BUILD_ARG_CLI_GODEBUG_FIPS140_ONLY: "yes"
                 DOCKERFILE: pinniped-ci/pipelines/shared-helpers/test-binaries-image/Dockerfile
       - put: ci-gofips140-test-image
