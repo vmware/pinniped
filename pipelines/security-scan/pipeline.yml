@@ -288,3 +288,24 @@ jobs:
           pinniped: pinniped-source
         params:
           BUILD_TAGS:
+          IGNORED_VULNERABILITIES: |
+            # Vulnerability exclusions for govulncheck. Use one Go vulnerability ID per line.
+            # Please add a comment explaining why each ID is safe to ignore.
+
+            # The following go-jose v3 vulnerabilities are reachable only through fosite's
+            # openid.DefaultStrategy.GenerateIDToken, which Pinniped's Supervisor calls to sign ID tokens.
+            # go-jose v3 has no fixed version.
+            #
+            # GO-2026-6810: DoS when parsing JWKs with RSA keys, reached via jose.ParseSigned when fosite
+            # decodes the id_token_hint param. Unreachable because the Supervisor's authorize and token
+            # endpoints delete id_token_hint from the request before fosite sees it (vmware/pinniped#3394),
+            # and token exchange calls GenerateIDToken with an empty request form.
+            GO-2026-6810
+            # GO-2026-6812 and GO-2026-6813: stack exhaustion when parsing deeply nested JSON.
+            # The decoding paths are the same id_token_hint path as above, which is unreachable. The other
+            # paths only marshal claims which the Supervisor builds, and normalize() never runs because fosite
+            # passes the claims as a map. The deepest values come from upstream ID token claims which
+            # were already parsed by Go's encoding/json, which limits nesting depth. The CBC-HMAC panic in
+            # GO-2026-6813 is in go-jose/v3/cipher, which govulncheck reports is never called.
+            GO-2026-6812
+            GO-2026-6813

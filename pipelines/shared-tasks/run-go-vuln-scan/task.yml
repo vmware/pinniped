@@ -14,5 +14,8 @@ inputs:
 outputs:
 params:
   BUILD_TAGS:
+  # Optional multi-line string of Go vulnerability IDs (e.g. GO-2026-1234) to ignore, one per line.
+  # Anything after a "#" is a comment. Please add a comment explaining why each ID is safe to ignore.
+  IGNORED_VULNERABILITIES:
 run:
   path: pinniped-ci/pipelines/shared-tasks/run-go-vuln-scan/task.sh
