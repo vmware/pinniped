@@ -57,6 +57,6 @@ To upgrade each deployment to a new version of Concourse:
    and then run each script to upgrade the deployment. Note that this will scale the internal workers deployment
    back to its default number of replicas.
    1. [infra/concourse-install/deploy-concourse-web.sh](./concourse-install/deploy-concourse-web.sh)
-   2. [infra/concourse-install/deploy-concourse-web.sh](./concourse-install/deploy-concourse-internal-workers.sh)
+   2. [infra/concourse-install/deploy-concourse-internal-workers.sh](./concourse-install/deploy-concourse-internal-workers.sh)
 3. Commit and push those script changes.
 4. Trigger the CI jobs to scale the internal workers back to the desired number as needed.
