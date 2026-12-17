@@ -11,13 +11,13 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// ActiveDirectoryIdentityProviders returns a ActiveDirectoryIdentityProviderInformer.
+	// ActiveDirectoryIdentityProviders returns a TypedActiveDirectoryIdentityProviderInformer.
 	ActiveDirectoryIdentityProviders() TypedActiveDirectoryIdentityProviderInformer
-	// GitHubIdentityProviders returns a GitHubIdentityProviderInformer.
+	// GitHubIdentityProviders returns a TypedGitHubIdentityProviderInformer.
 	GitHubIdentityProviders() TypedGitHubIdentityProviderInformer
-	// LDAPIdentityProviders returns a LDAPIdentityProviderInformer.
+	// LDAPIdentityProviders returns a TypedLDAPIdentityProviderInformer.
 	LDAPIdentityProviders() TypedLDAPIdentityProviderInformer
-	// OIDCIdentityProviders returns a OIDCIdentityProviderInformer.
+	// OIDCIdentityProviders returns a TypedOIDCIdentityProviderInformer.
 	OIDCIdentityProviders() TypedOIDCIdentityProviderInformer
 }
 
