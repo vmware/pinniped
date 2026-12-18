@@ -3414,7 +3414,7 @@ func testTableForAuthenticateTokenTests(
 				require.NoError(t, err)
 				*algo = jose.ES384
 			},
-			wantErr: testutil.WantExactErrorString(`oidc: verify token: oidc: id token signed with unsupported algorithm, expected ["RS256" "ES256"] got "ES384"`),
+			wantErr: testutil.WantExactErrorString(`oidc: verify token: oidc: malformed jwt: unexpected signature algorithm "ES384"; expected ["RS256" "ES256"]`),
 		},
 	}
 
