@@ -544,12 +544,12 @@ func (c *impersonatorConfigController) ensureLoadBalancerIsStarted(ctx context.C
 			Type: corev1.ServiceTypeLoadBalancer,
 			Ports: []corev1.ServicePort{
 				{
-					TargetPort: intstr.FromInt(c.impersonationProxyPort),
+					TargetPort: intstr.FromInt32(int32(c.impersonationProxyPort)), //nolint:gosec // port range is validated in concierge config
 					Port:       defaultHTTPSPort,
 					Protocol:   corev1.ProtocolTCP,
 				},
 			},
-			LoadBalancerIP: config.Service.LoadBalancerIP,
+			LoadBalancerIP: config.Service.LoadBalancerIP, //nolint:staticcheck // deprecated, but still needed to support the CredentialIssuer loadBalancerIP setting
 			Selector:       map[string]string{appLabelKey: appNameLabel},
 		},
 		ObjectMeta: metav1.ObjectMeta{
@@ -590,7 +590,7 @@ func (c *impersonatorConfigController) ensureClusterIPServiceIsStarted(ctx conte
 			Type: corev1.ServiceTypeClusterIP,
 			Ports: []corev1.ServicePort{
 				{
-					TargetPort: intstr.FromInt(c.impersonationProxyPort),
+					TargetPort: intstr.FromInt32(int32(c.impersonationProxyPort)), //nolint:gosec // port range is validated in concierge config
 					Port:       defaultHTTPSPort,
 					Protocol:   corev1.ProtocolTCP,
 				},
@@ -716,7 +716,7 @@ func (c *impersonatorConfigController) createOrUpdateService(ctx context.Context
 
 	// The Service already exists, so update only the specific fields that are meaningfully part of our desired state.
 	updatedService := existingService.DeepCopy()
-	updatedService.Spec.LoadBalancerIP = desiredService.Spec.LoadBalancerIP
+	updatedService.Spec.LoadBalancerIP = desiredService.Spec.LoadBalancerIP //nolint:staticcheck // deprecated, but still needed to support the CredentialIssuer loadBalancerIP setting
 	updatedService.Spec.Type = desiredService.Spec.Type
 	updatedService.Spec.Selector = desiredService.Spec.Selector
 

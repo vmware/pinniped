@@ -11,9 +11,9 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// JWTAuthenticators returns a JWTAuthenticatorInformer.
+	// JWTAuthenticators returns a TypedJWTAuthenticatorInformer.
 	JWTAuthenticators() TypedJWTAuthenticatorInformer
-	// WebhookAuthenticators returns a WebhookAuthenticatorInformer.
+	// WebhookAuthenticators returns a TypedWebhookAuthenticatorInformer.
 	WebhookAuthenticators() TypedWebhookAuthenticatorInformer
 }
 
