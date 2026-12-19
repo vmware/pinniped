@@ -695,7 +695,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 					Type: corev1.ServiceTypeLoadBalancer,
 					Ports: []corev1.ServicePort{
 						{
-							TargetPort: intstr.FromInt(impersonationProxyPort),
+							TargetPort: intstr.FromInt32(impersonationProxyPort),
 							Port:       defaultHTTPSPort,
 							Protocol:   corev1.ProtocolTCP,
 						},
@@ -829,7 +829,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 				ClusterIP: clusterIP,
 				Ports: []corev1.ServicePort{
 					{
-						TargetPort: intstr.FromInt(impersonationProxyPort),
+						TargetPort: intstr.FromInt32(impersonationProxyPort),
 						Port:       defaultHTTPSPort,
 						Protocol:   corev1.ProtocolTCP,
 					},
@@ -846,7 +846,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 				ClusterIPs: []string{clusterIP0, clusterIP1},
 				Ports: []corev1.ServicePort{
 					{
-						TargetPort: intstr.FromInt(impersonationProxyPort),
+						TargetPort: intstr.FromInt32(impersonationProxyPort),
 						Port:       defaultHTTPSPort,
 						Protocol:   corev1.ProtocolTCP,
 					},
@@ -2184,7 +2184,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 					r.Len(kubeAPIClient.Actions(), 4)
 					requireNodesListed(kubeAPIClient.Actions()[0])
 					lbService := requireLoadBalancerWasCreated(kubeAPIClient.Actions()[1])
-					r.Equal(lbService.Spec.LoadBalancerIP, localhostIP)
+					r.Equal(lbService.Spec.LoadBalancerIP, localhostIP) //nolint:staticcheck // testing deprecated field which we still support
 					ca := requireCASecretWasCreated(kubeAPIClient.Actions()[2])
 					requireTLSSecretWasCreated(kubeAPIClient.Actions()[3], ca)
 					// Check that the server is running and that TLS certs that are being served are are for fakeHostnameWithPort.
@@ -3127,7 +3127,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 				lbService := requireLoadBalancerWasCreated(kubeAPIClient.Actions()[1])
 				//nolint:gosec // no credentials here
 				r.Equal(map[string]string{"credentialissuer.pinniped.dev/label-keys": `["app","other-key"]`}, lbService.Annotations)
-				r.Equal("", lbService.Spec.LoadBalancerIP)
+				r.Equal("", lbService.Spec.LoadBalancerIP) //nolint:staticcheck // testing deprecated field which we still support
 				ca := requireCASecretWasCreated(kubeAPIClient.Actions()[2])
 				requireTLSSecretWasCreated(kubeAPIClient.Actions()[3], ca)
 				requireTLSServerIsRunning(ca, testServerAddr(), nil)
@@ -3156,7 +3156,7 @@ func TestImpersonatorConfigControllerSync(t *testing.T) {
 				r.Len(kubeAPIClient.Actions(), 5) // one more item to update the loadbalancer
 				lbService = requireLoadBalancerWasUpdated(kubeAPIClient.Actions()[4])
 				r.Equal(labels, lbService.Labels)
-				r.Equal(loadBalancerIP, lbService.Spec.LoadBalancerIP)
+				r.Equal(loadBalancerIP, lbService.Spec.LoadBalancerIP) //nolint:staticcheck // testing deprecated field which we still support
 				requireTLSServerIsRunning(ca, testServerAddr(), nil)
 				requireCredentialIssuer(newSuccessStrategy(localhostIP, ca))
 				requireMTLSClientCertProviderHasLoadedCerts(mTLSClientCertCACertPEM, mTLSClientCertCAPrivateKeyPEM)
