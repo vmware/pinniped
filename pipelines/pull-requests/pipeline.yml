@@ -104,8 +104,8 @@ meta:
   # https://hub.docker.com/r/kindest/node/tags
   # Note that the available versions of kind node images lag behind the available versions of Kubernetes itself,
   # so always check the tags using the above link.
-  kube_version_v1-21-x: &kube_version_v1-21-x
-    KUBE_VERSION: v1.21.14
+  kube_version_v1-25-x: &kube_version_v1-25-x
+    KUBE_VERSION: v1.25.16
   kube_version_v1-37-x: &kube_version_v1-37-x
     KUBE_VERSION: v1.37.0
   kube_version_k8s-main: &kube_version_k8s-main
@@ -114,7 +114,7 @@ meta:
   # Whenever we add a new Kubernetes version for kind clusters, please remember update these
   # two aliases to reference the oldest and latest Kubernetes versions currently in use.
   oldest_kind_kube_version: &oldest_kind_kube_version
-    <<: *kube_version_v1-21-x
+    <<: *kube_version_v1-25-x
   latest_kind_kube_version: &latest_kind_kube_version
     <<: *kube_version_v1-37-x
 
