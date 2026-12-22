@@ -1,4 +1,4 @@
-// Copyright 2020-2025 the Pinniped contributors. All Rights Reserved.
+// Copyright 2020-2026 the Pinniped contributors. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // Package server is the command line entry point for pinniped-concierge.
@@ -20,6 +20,7 @@ import (
 	"k8s.io/apiserver/pkg/features"
 	genericapiserver "k8s.io/apiserver/pkg/server"
 	genericoptions "k8s.io/apiserver/pkg/server/options"
+	"k8s.io/apiserver/pkg/server/signals"
 	"k8s.io/client-go/rest"
 
 	conciergeopenapi "go.pinniped.dev/generated/latest/client/concierge/openapi"
@@ -336,7 +337,7 @@ func main() error {
 
 	// This context will be cancelled upon the first SIGTERM or SIGINT, and will os.Exit() to kill the process
 	// upon the second SIGTERM or SIGINT.
-	ctx := genericapiserver.SetupSignalContext()
+	ctx := signals.SetupSignalContext()
 
 	// Just for debugging purposes, log when the first signal is received.
 	go func() {

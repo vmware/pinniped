@@ -583,6 +583,7 @@ func TestSupervisorFederationDomainCRDValidations_Parallel(t *testing.T) {
 		wantKube32Through33InclusiveErrs []string
 		wantKube34OrNewerErrs            []string
 		wantKube38OrNewerErrs            []string
+		wantKube39OrNewerErrs            []string
 
 		// These errors are appended to any other wanted errors when k8sAPIServerSupportsCEL is true
 		wantCELErrorsForKube25Through28Inclusive []string
@@ -702,6 +703,7 @@ func TestSupervisorFederationDomainCRDValidations_Parallel(t *testing.T) {
 			wantKube23OrOlderErrs:                    []string{`spec.identityProviders.transforms.constants.name: Invalid value: "12345678901234567890123456789012345678901234567890123456789012345": spec.identityProviders.transforms.constants.name in body should be at most 64 chars long`},
 			wantKube24Through31InclusiveErrs:         []string{`spec.identityProviders[0].transforms.constants[0].name: Too long: may not be longer than 64`},
 			wantErrs:                                 []string{`spec.identityProviders[0].transforms.constants[0].name: Too long: may not be more than 64 bytes`},
+			wantKube39OrNewerErrs:                    []string{`spec.identityProviders[0].transforms.constants[0].name: Too long: may not be more than 64 characters`},
 			wantCELErrorsForKube25Through28Inclusive: []string{oldCouldNotRunCELValidationsErrMessage},
 			wantCELErrorsForKube29Through33Inclusive: []string{oldCouldNotRunCELValidationsErrMessage},
 			wantCELErrorsForKube34OrNewer:            []string{newCouldNotRunCELValidationsErrMessage},
@@ -932,6 +934,10 @@ func TestSupervisorFederationDomainCRDValidations_Parallel(t *testing.T) {
 			if minor >= 38 && len(tt.wantKube38OrNewerErrs) > 0 {
 				// Also allow overriding with an exact expected error for these Kube versions.
 				wantErr = tt.wantKube38OrNewerErrs
+			}
+			if minor >= 39 && len(tt.wantKube39OrNewerErrs) > 0 {
+				// Also allow overriding with an exact expected error for these Kube versions.
+				wantErr = tt.wantKube39OrNewerErrs
 			}
 
 			if minor >= 25 && minor <= 28 && len(tt.wantCELErrorsForKube25Through28Inclusive) > 0 {

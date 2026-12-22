@@ -37,22 +37,22 @@ func TestValidateAdmissionPluginNames(t *testing.T) {
 		{
 			name:        "only invalid values",
 			pluginNames: []string{"foo", "bar"},
-			wantErr:     "admission plugin names not recognized: [foo bar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr:     "admission plugin names not recognized: [foo bar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 		{
 			name:        "duplicate invalid names are reported once per occurrence",
 			pluginNames: []string{"foobar", "NamespaceLifecycle", "foobar"},
-			wantErr:     "admission plugin names not recognized: [foobar foobar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr:     "admission plugin names not recognized: [foobar foobar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 		{
 			name:        "comparison is case-sensitive",
 			pluginNames: []string{"namespacelifecycle"},
-			wantErr:     "admission plugin names not recognized: [namespacelifecycle] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr:     "admission plugin names not recognized: [namespacelifecycle] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 		{
 			name:        "empty string entry is not recognized",
 			pluginNames: []string{""},
-			wantErr:     "admission plugin names not recognized: [] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr:     "admission plugin names not recognized: [] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 		{
 			name: "all current valid values (this list may change in future versions of Kubernetes packages)",
@@ -74,7 +74,7 @@ func TestValidateAdmissionPluginNames(t *testing.T) {
 				"ValidatingAdmissionWebhook",
 				"MutatingAdmissionPolicy",
 			},
-			wantErr: "admission plugin names not recognized: [foobar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr: "admission plugin names not recognized: [foobar] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 		{
 			name: "multiple invalid values",
@@ -88,7 +88,7 @@ func TestValidateAdmissionPluginNames(t *testing.T) {
 				"foobaz",
 				"MutatingAdmissionPolicy",
 			},
-			wantErr: "admission plugin names not recognized: [foobat foobar foobaz] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy ValidatingAdmissionWebhook])",
+			wantErr: "admission plugin names not recognized: [foobat foobar foobaz] (each must be one of [NamespaceLifecycle MutatingAdmissionPolicy MutatingAdmissionWebhook ValidatingAdmissionPolicy AuthorizationConditionsEnforcer ValidatingAdmissionWebhook])",
 		},
 	}
 

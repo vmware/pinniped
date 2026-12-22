@@ -11,9 +11,9 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// FederationDomains returns a FederationDomainInformer.
+	// FederationDomains returns a TypedFederationDomainInformer.
 	FederationDomains() TypedFederationDomainInformer
-	// OIDCClients returns a OIDCClientInformer.
+	// OIDCClients returns a TypedOIDCClientInformer.
 	OIDCClients() TypedOIDCClientInformer
 }
 

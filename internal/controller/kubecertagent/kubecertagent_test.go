@@ -306,7 +306,7 @@ func TestAgentController(t *testing.T) {
 						Labels:    map[string]string{"component": "kube-controller-manager"},
 					},
 					Spec:   corev1.PodSpec{NodeName: schedulableControllerManagerNode.Name},
-					Status: corev1.PodStatus{Phase: corev1.PodUnknown},
+					Status: corev1.PodStatus{Phase: corev1.PodFailed},
 				},
 				schedulableControllerManagerNode,
 			},
