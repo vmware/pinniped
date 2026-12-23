@@ -98,7 +98,7 @@ func TestCredentialRequest_Browser(t *testing.T) {
 				require.Equal(t, env.CLIUpstreamOIDC.Username, username)
 
 				// Sanity check that the JWT contains the expected groups claim.
-				// Dex doesn't return groups, so only check where we are expecting groups.
+				// Only check where we are expecting groups, since some OIDC providers might not return groups.
 				if len(env.CLIUpstreamOIDC.ExpectedGroups) > 0 {
 					groups := getJWTClaimAsStringSlice(t, token, env.CLIUpstreamOIDC.GroupsClaim)
 					t.Logf("found groups in JWT token: %#v", groups)

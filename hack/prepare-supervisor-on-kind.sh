@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Copyright 2021-2025 the Pinniped contributors. All Rights Reserved.
+# Copyright 2021-2026 the Pinniped contributors. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 #
@@ -388,7 +388,7 @@ if [[ "$use_oidc_upstream" == "yes" ]]; then
         expressions:
           - type: username/v1
             expression: '"oidc:" + username'
-          - type: groups/v1 # the pinny user doesn't belong to any groups in Dex, so this isn't strictly needed, but doesn't hurt
+          - type: groups/v1
             expression: 'groups.map(group, "oidc:" + group)'
         examples:
           - username: ryan@example.com
