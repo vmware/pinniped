@@ -633,14 +633,14 @@ if [[ "${DEPLOY_TEST_TOOLS:-no}" == "yes" ]]; then
   # note that test_supervisor_upstream_oidc_callback_url was already set above
   test_supervisor_upstream_oidc_client_id="pinniped-supervisor"
   test_supervisor_upstream_oidc_client_secret="pinniped-supervisor-secret"
-  test_supervisor_upstream_oidc_additional_scopes="offline_access,email"
+  test_supervisor_upstream_oidc_additional_scopes="offline_access,email,groups"
   test_supervisor_upstream_oidc_username_claim="email"
   test_supervisor_upstream_oidc_groups_claim="groups"
   test_supervisor_upstream_oidc_issuer_ca_bundle="${dex_ca_bundle}"
   test_supervisor_upstream_oidc_issuer="${dex_issuer_url}"
   test_supervisor_upstream_oidc_password="${dex_test_password}"
   test_supervisor_upstream_oidc_username="pinny@example.com"
-  test_supervisor_upstream_oidc_groups="" # Dex's local user store does not let us configure groups.
+  test_supervisor_upstream_oidc_groups="group1,group2,group3" # Must match the groups configured for the static user in test/deploy/tools/dex.yaml.
   pinniped_test_ldap_host="ldap.tools.svc.cluster.local"
   pinniped_test_ldap_starttls_only_host="ldapstarttls.tools.svc.cluster.local"
   pinniped_test_ldap_ldaps_ca_bundle="${dex_ca_bundle}"

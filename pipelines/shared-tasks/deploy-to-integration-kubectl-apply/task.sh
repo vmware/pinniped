@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Copyright 2020-2025 the Pinniped contributors. All Rights Reserved.
+# Copyright 2020-2026 the Pinniped contributors. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 set -euo pipefail
@@ -160,14 +160,14 @@ test_cli_oidc_username="pinny@example.com"
 test_proxy="http://127.0.0.1:12346"
 test_supervisor_upstream_oidc_client_id="pinniped-supervisor"
 test_supervisor_upstream_oidc_client_secret="pinniped-supervisor-secret"
-test_supervisor_upstream_oidc_additional_scopes="offline_access,email"
+test_supervisor_upstream_oidc_additional_scopes="offline_access,email,groups"
 test_supervisor_upstream_oidc_username_claim="email"
 test_supervisor_upstream_oidc_groups_claim="groups"
 test_supervisor_upstream_oidc_issuer_ca_bundle="${dex_ca_bundle}"
 test_supervisor_upstream_oidc_issuer="https://dex.tools.svc.cluster.local/dex"
 test_supervisor_upstream_oidc_password="${dex_test_password}"
 test_supervisor_upstream_oidc_username="pinny@example.com"
-test_supervisor_upstream_oidc_groups="" # Dex's local user store does not let us configure groups.
+test_supervisor_upstream_oidc_groups="group1,group2,group3" # Must match the groups configured for the static user in test/deploy/tools/dex.yaml.
 pinniped_test_ldap_host="ldap.tools.svc.cluster.local"
 pinniped_test_ldap_starttls_only_host="ldapstarttls.tools.svc.cluster.local"
 pinniped_test_ldap_ldaps_ca_bundle="${dex_ca_bundle}"
